@@ -720,7 +720,7 @@
       <div class="project-eyebrow">NLB · Production</div>
       <div class="project-name">Automated Entity Enrichment - News-Driven Authority Updates</div>
       <div class="project-desc">
-        A nightly pipeline that reads Singapore news in English, Chinese, Malay and Tamil, picks out articles that change a person or organisation in NLB's authority file, extracts each new fact with a verbatim evidence sentence, and resolves the entity against 52K records. Retrieval is deliberately generous (Postgres trigram search, re-ranked on shared affiliations, awards and death dates); Gemini then decides identity on fields, not names. Embeddings were tested and rejected - they scored two different people closer than one person across languages - while romanised names lifted Chinese match rates from 40% to 77%. Librarians decide every proposal on an online review desk, one record at a time with concurrent reviewers, and approved changes go to cataloguers as a weekly sheet: <strong>nothing is written to the authority file by a machine</strong>. Run over <strong>298,790 articles</strong> since 2015. Paper forthcoming at IFLA AI 2026.
+        A nightly pipeline that reads Singapore news in English, Chinese, Malay and Tamil, picks out articles that change a person or organisation in NLB's authority file, extracts each new fact with a verbatim evidence sentence, and resolves the entity against 54K records. Retrieval is deliberately generous (Postgres trigram search, re-ranked on shared affiliations, awards and death dates); Gemini then decides identity on fields, not names. Embeddings were tested and rejected - they scored two different people closer than one person across languages - while romanised names lifted Chinese match rates from 40% to 77%. Librarians decide every proposal on an online review desk, one record at a time with concurrent reviewers, and approved changes go to cataloguers as a weekly sheet: <strong>nothing is written to the authority file by a machine</strong>. Run over <strong>307,414 articles</strong> since 2015: the archive through an internal model, the live feed through Gemini. Presented at IFLA AI 2026.
       </div>
       <div class="project-footer">
         <div class="project-tags">
@@ -820,7 +820,7 @@
       <div class="pub-year">2026</div>
       <div class="pub-info">
         <div class="pub-title">Designing for the Reviewer: A Human-in-the-Loop AI Pipeline for News-Driven Knowledge Base Maintenance at the National Library and Archives Board</div>
-        <div class="pub-venue">IFLA AI 2026 Conference · Nair, A. · Forthcoming</div>
+        <div class="pub-venue">IFLA AI 2026 Conference · Nair, A. · Presented November 2026</div>
       </div>
     </div>
     <div class="pub-item">

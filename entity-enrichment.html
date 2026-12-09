@@ -460,20 +460,20 @@
 <div class="case-hero">
   <div class="case-eyebrow">National Library Board · 2026</div>
   <h1 class="case-title">From Headline<br><em>to Authority</em><br>Record</h1>
-  <p class="case-subtitle">NLB's Thesaurus and Taxonomy Editor (TTE) holds about 1.8 million authority records. 52,437 of them name the people, organisations, places, events, awards and laws that Singapore's news reports on, each with a description a cataloguer wrote. Keeping them current with the news is routine work the volume has outgrown. This pipeline reads the news, proposes the changes, and a person decides every one.</p>
+  <p class="case-subtitle">NLB's Thesaurus and Taxonomy Editor (TTE) holds about 1.8 million authority records. 53,545 of them name the people, organisations, places, events, awards and laws that Singapore's news reports on, each with a description a cataloguer wrote. Keeping them current with the news is routine work the volume has outgrown. This pipeline reads the news, proposes the changes, and a person decides every one.</p>
 </div>
 
 <div class="stat-bar">
   <div class="stat-bar-cell">
-    <div class="stat-bar-num">298,790</div>
+    <div class="stat-bar-num">307,414</div>
     <div class="stat-bar-label">Articles read since 2015</div>
   </div>
   <div class="stat-bar-cell">
-    <div class="stat-bar-num">48,696</div>
+    <div class="stat-bar-num">49,427</div>
     <div class="stat-bar-label">Entities extracted</div>
   </div>
   <div class="stat-bar-cell">
-    <div class="stat-bar-num">9,844</div>
+    <div class="stat-bar-num">10,116</div>
     <div class="stat-bar-label">Changes proposed to existing records</div>
   </div>
   <div class="stat-bar-cell">
@@ -488,7 +488,7 @@
     <div class="section-label">The Problem</div>
     <h2>The news changes records faster than people can read it.</h2>
     <p>An appointment, an award, a death, a merger, a rename: each one changes an authority record somewhere, and the cataloguers who keep TTE current find those changes by reading the news by hand. Three outlets alone - The Straits Times, Lianhe Zaobao and CNA - have published close to 300,000 articles since 2015, in English and Chinese, with Malay and Tamil feeds on top.</p>
-    <p>The scope had to be honest from the start. Comparing seven TTE snapshots from September 2024 to August 2026, only about <strong>12% of the team's record changes involve a name the news printed</strong> (nearer 19% once names buried in article bodies are counted). Most cataloguing is driven by books, corrections and bulk projects. The pipeline targets the news-driven slice, and its evaluation measures recall against that slice, not against everything the team does.</p>
+    <p>The scope had to be honest from the start. Comparing seven TTE snapshots from September 2024 to August 2026, only about <strong>12% of the team's record changes involve a name the news printed</strong> (nearer 19% once names buried in article bodies are counted). Most cataloguing is driven by books, corrections and bulk projects. The pipeline targets the news-driven slice, and that slice is small: two people reading the news by hand make perhaps 20 to 30 such changes a quarter.</p>
     <p>The constraints: one person building it, free tiers for everything (Supabase, Gemini, GitHub Actions, Cloudflare), article text read but never stored, and an authority file that no machine is allowed to write to.</p>
     <div class="callout insight">
       <div class="callout-label">Design principle</div>
@@ -499,7 +499,7 @@
   <div class="case-section reveal">
     <div class="section-label">The Approach</div>
     <h2>Five automated stages, then a person</h2>
-    <p>Articles are collected from RSS feeds every two hours; the rest runs nightly on GitHub Actions. Each stage's queue is a column in Postgres, and nothing is marked done until its write succeeds, so a failed night leaves its work queued for the next. The same code ran once over the outlets' archives back to 2015.</p>
+    <p>Articles are collected from RSS feeds every two hours; the rest runs nightly on GitHub Actions. Each stage's queue is a column in Postgres, and nothing is marked done until its write succeeds, so a failed night leaves its work queued for the next. The outlets' archives back to 2015 went through the same stages once, with an internal model in Gemini's place.</p>
     <div class="pipeline">
       <div class="pipeline-stage">
         <div class="pipeline-num">01</div>
@@ -512,7 +512,7 @@
           <span class="tag">Batched</span>
         </div>
       </div>
-      <div class="pipeline-connector">↓ 28,090 judged relevant (9.4%)</div>
+      <div class="pipeline-connector">↓ 28,470 judged relevant (9.3%)</div>
       <div class="pipeline-stage">
         <div class="pipeline-num">02</div>
         <div class="pipeline-body">
@@ -524,12 +524,12 @@
           <span class="tag">Structured output</span>
         </div>
       </div>
-      <div class="pipeline-connector">↓ 48,696 entities</div>
+      <div class="pipeline-connector">↓ 49,427 entities</div>
       <div class="pipeline-stage">
         <div class="pipeline-num">03</div>
         <div class="pipeline-body">
           <div class="pipeline-stage-title">Retrieval - no AI</div>
-          <p class="pipeline-stage-desc">Postgres trigram similarity over all 52,437 records, searched under both the name as printed and its romanised form, then re-ranked in code: a person recorded as dead more than a year before the article is dropped, and a candidate sharing an affiliation, award or birth year is promoted. Deliberately generous - its job is to get the right record into a shortlist of five, not to be right.</p>
+          <p class="pipeline-stage-desc">Postgres trigram similarity over all 53,545 records, searched under both the name as printed and its romanised form, then re-ranked in code: a person recorded as dead more than a year before the article is dropped, and a candidate sharing an affiliation, award or birth year is promoted. Deliberately generous - its job is to get the right record into a shortlist of five, not to be right.</p>
         </div>
         <div class="pipeline-tags">
           <span class="tag">pg_trgm</span>
@@ -548,7 +548,7 @@
           <span class="tag">Entity Resolution</span>
         </div>
       </div>
-      <div class="pipeline-connector">↓ 9,844 changes proposed · 22,331 entities not yet in TTE</div>
+      <div class="pipeline-connector">↓ 10,116 changes proposed · 22,849 entities not yet in TTE</div>
       <div class="pipeline-stage">
         <div class="pipeline-num">05</div>
         <div class="pipeline-body">
@@ -640,13 +640,13 @@ MERGE   Description: "...and Chairman of the Agency for Integrated Care from 201
     <div class="result-grid">
       <div class="result-cell">
         <div class="result-cell-label">Articles read</div>
-        <div class="result-cell-value">298,790</div>
-        <p class="result-cell-desc">The three outlets' archives from 2015, plus the live feed since 3 August 2026. Figures as of 28 September 2026.</p>
+        <div class="result-cell-value">307,414</div>
+        <p class="result-cell-desc">The three outlets' archives from 2015, read once by an internal model, plus the live feed on Gemini since 3 August 2026. Figures as of 9 December 2026.</p>
       </div>
       <div class="result-cell">
         <div class="result-cell-label">Proposals</div>
-        <div class="result-cell-value">9,844</div>
-        <p class="result-cell-desc">Changes to existing records, each anchored to a quoted sentence. A further 22,331 entities have no TTE record yet.</p>
+        <div class="result-cell-value">10,116</div>
+        <p class="result-cell-desc">Changes to existing records, each anchored to a quoted sentence. A further 22,849 entities have no TTE record yet.</p>
       </div>
       <div class="result-cell">
         <div class="result-cell-label">Running cost</div>
@@ -654,9 +654,9 @@ MERGE   Description: "...and Chairman of the Agency for Integrated Care from 201
         <p class="result-cell-desc">Supabase, Gemini, GitHub Actions and Cloudflare. Paid access is estimated at under S$15 a month.</p>
       </div>
       <div class="result-cell">
-        <div class="result-cell-label">Published</div>
+        <div class="result-cell-label">Presented</div>
         <div class="result-cell-value">IFLA AI 2026</div>
-        <p class="result-cell-desc"><em>Designing for the Reviewer: A Human-in-the-Loop AI Pipeline for News-Driven Knowledge Base Maintenance.</em> Forthcoming.</p>
+        <p class="result-cell-desc"><em>Designing for the Reviewer: A Human-in-the-Loop AI Pipeline for News-Driven Knowledge Base Maintenance.</em> November 2026.</p>
       </div>
     </div>
   </div>
@@ -664,7 +664,7 @@ MERGE   Description: "...and Chairman of the Agency for Integrated Care from 201
   <div class="case-section reveal">
     <div class="section-label">Honest reflection</div>
     <h2>What isn't known yet</h2>
-    <p>Can a person decide each proposal? Yes. Is each proposal correct, and does the desk save time? <strong>Not measured yet.</strong> The formal evaluation is planned as a three-month crossover: two cataloguers on the desk and two working by hand, swapping at six weeks, with labelled samples drawn from every year of the archive. With only 20 to 30 news-driven changes a quarter, recall will carry a wide interval, and it will be reported with that interval rather than as a bare percentage.</p>
+    <p>Can a person decide each proposal? Yes. Is each proposal correct, and does the desk save time? <strong>Not measured yet.</strong> The evaluation is planned over three months. Two people label samples drawn from every year the AI has handled - 1,400 headlines for relevance, 100 articles for extraction, 300 name pairs for matching - on the desk's own Evaluation page, which never shows them the AI's answer. The team fills in the standard usability survey twice, and the nightly run history shows whether it just runs. How to measure whether the desk is faster than reading the news by hand is still being settled with the team. Recall against the team's own news-driven work is left out on purpose: with 20 to 30 such changes a quarter, it would carry a margin of about ±19 points.</p>
     <p>The romanisation that lifted Chinese matching is still a guess. 李全盛 was rendered "Lee, Choon Seng" - a real record, for a banker who died in 1966, at similarity 1.00. The resolver rejected him on his death year as designed, and the reviewer found the right man by search. Guessed spellings are now capped below certainty and marked on the card, but the next step - borrowing a matched record from a sibling article that shares an award or post - isn't built yet.</p>
     <p>Not storing article text keeps the database small and the copyright position clean, but re-extracting after a prompt change means fetching pages again, and a page that has rotted or gone behind a paywall since is lost to the re-run.</p>
   </div>
